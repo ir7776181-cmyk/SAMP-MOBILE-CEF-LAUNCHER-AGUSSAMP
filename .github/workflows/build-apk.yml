@@ -10,7 +10,8 @@ jobs:
           distribution: temurin
           java-version: 17
       - run: $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-35" "ndk;25.1.8937393"
-      - run: sed -i '/signingConfig signingConfigs.release/d' app/build.gradle
+      - run: pip install --break-system-packages pillow
+      - run: python3 tema.py
       - name: Betulkan huruf besar kecil
         run: |
           cd app/src/main/cpp/Alyn_SAMPMOBILE
