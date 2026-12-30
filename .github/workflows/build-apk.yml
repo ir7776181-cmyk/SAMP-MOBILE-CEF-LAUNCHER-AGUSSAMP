@@ -11,6 +11,13 @@ jobs:
           java-version: 17
       - run: $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-35" "ndk;25.1.8937393"
       - run: sed -i '/signingConfig signingConfigs.release/d' app/build.gradle
+      - name: Betulkan huruf besar kecil
+        run: |
+          cd app/src/main/cpp/Alyn_SAMPMOBILE
+          ln -s encoding.h Deps/Encoding/include/Encoding.h
+          ln -s bass.h Deps/Bass/Bass.h
+          ln -s Game game
+          ln -s Net net
       - run: bash gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
